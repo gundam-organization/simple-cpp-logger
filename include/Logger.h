@@ -16,7 +16,7 @@
 // Here is what you want to use
 #define LogFatal                (LogFatalImpl( true, false ))
 #define LogError                (LogErrorImpl( true, false ))
-#define LogAlert                (LogAlertImpl( true, false ))
+#define LogAlert                LogWarning
 #define LogWarning              (LogWarningImpl( true, false ))
 #define LogNotice               (LogNoticeImpl( true, false ))
 #define LogInfo                 (LogInfoImpl( true, false ))
@@ -26,7 +26,7 @@
 // conditional
 #define LogFatalIf(isPrint_)    (LogFatalImpl( isPrint_, false ))
 #define LogErrorIf(isPrint_)    (LogErrorImpl( isPrint_, false ))
-#define LogAlertIf(isPrint_)    (LogAlertImpl( isPrint_, false ))
+#define LogAlertIf(isPrint_)    LogWarningIf(isPrint_)
 #define LogWarningIf(isPrint_)  (LogWarningImpl( isPrint_, false ))
 #define LogNoticeIf(isPrint_)   (LogNoticeImpl( isPrint_, false ))
 #define LogInfoIf(isPrint_)     (LogInfoImpl( isPrint_, false ))
@@ -36,7 +36,7 @@
 // once
 #define LogFatalOnce            (LogFatalImpl( true, true ))
 #define LogErrorOnce            (LogErrorImpl( true, true ))
-#define LogAlertOnce            (LogAlertImpl( true, true ))
+#define LogAlertOnce            LogWarningOnce
 #define LogWarningOnce          (LogWarningImpl( true, true ))
 #define LogNoticeOnce           (LogNoticeImpl( true, true ))
 #define LogInfoOnce             (LogInfoImpl( true, true ))

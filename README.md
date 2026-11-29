@@ -99,7 +99,7 @@ ctest --test-dir build --output-on-failure
 Preprocessor variables are defined in `Logger.h`, and can be changed by adding the following lines to CMakeLists.txt:
 
 ```cmake
-add_definitions( -D LOGGER_MAX_LOG_LEVEL_PRINTED=7 )
+add_definitions( -D LOGGER_MAX_LOG_LEVEL_PRINTED=6 )
 add_definitions( -D LOGGER_PREFIX_LEVEL=2 )
 add_definitions( -D LOGGER_ENABLE_COLORS=1 )
 add_definitions( -D LOGGER_ENABLE_COLORS_ON_USER_HEADER=0 )
@@ -128,7 +128,7 @@ LogInfo << "My very important message" << std::endl;
 You have just printed a line on screen with the tag "Info". 
 `LogInfo` is actually a preprocessor macros which automatically passes the **filename** and the **line number** from where it's called.
 
-It exists different variants of this same call: `LogFatal`, `LogError`, `LogAlert`, `LogWarning`, `LogNotice`, `LogInfo`, `LogDebug` and `LogTrace`.
+It exists different variants of this same call: `LogFatal`, `LogError`, `LogWarning`, `LogNotice`, `LogInfo`, `LogDebug` and `LogTrace`.
 Each of these will display their proper verbosity tag.
 
 These calls can as well be made in the style of the C function `printf()`:
@@ -145,9 +145,9 @@ Logger::setMaxLogLevel(Logger::LogLevel::INFO);
 ```
 
 From this moment, all following Log calls will be printed if their associated log level is lower than `INFO`.
-This means that `LogFatal`, `LogError`, `LogAlert`, `LogWarning`, `LogNotice` and `LogInfo` will be printed, but `LogDebug` and `LogTrace` will be muted.
+This means that `LogFatal`, `LogError`, `LogWarning`, `LogNotice` and `LogInfo` will be printed, but `LogDebug` and `LogTrace` will be muted.
 
-`LogNotice` uses the yellow severity prefix `NOTE`. `LogWarning` uses magenta, like `LogAlert`. Numeric verbosity thresholds are `NOTICE=4`, `INFO=5`, `DEBUG=6` and `TRACE=7`.
+`LogNotice` uses the yellow severity prefix `NOTE`. `LogWarning` uses the magenta prefix `WARN`. `LogAlert`, `LogAlertIf`, `LogAlertOnce` and `Logger::LogLevel::ALERT` are compatibility aliases for their warning equivalents. Numeric verbosity thresholds are `WARNING=2`, `NOTICE=3`, `INFO=4`, `DEBUG=5` and `TRACE=6`.
 
 Verbosity and prefix settings apply only to the current source file. Muting is shared across source files (see below).
 For a global effect, you need to set the associated preprocessor variables accordingly (cf. CMakeLists.txt).

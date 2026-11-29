@@ -12,6 +12,26 @@ int main(){
   LogInfoIf(false) << "";
   auto* supervisor = Logger::getStreamBufferSupervisorPtr();
   supervisor->setStreamBuffer(output.rdbuf());
+  static_assert(Logger::LogLevel::ALERT == Logger::LogLevel::WARNING);
+  Logger::setMaxLogLevel(2);
+  LogAlert << "alert-alias" << std::endl;
+  LogWarning << "warning-alias" << std::endl;
+  LogAlertIf(false) << "hidden-alert" << std::endl;
+  LogNotice << "hidden-notice" << std::endl;
+  for( int i = 0 ; i < 2 ; ++i ){
+    LogAlertOnce << "alert-once" << std::endl;
+  }
+  const auto warningLogs = output.str();
+  const std::string warningPrefix = LOGGER_STR_COLOR_MAGENTA " WARN" LOGGER_STR_COLOR_RESET;
+  assert(warningLogs.find(warningPrefix + ": alert-alias") != std::string::npos);
+  assert(warningLogs.find(warningPrefix + ": warning-alias") != std::string::npos);
+  assert(warningLogs.find("hidden-alert") == std::string::npos);
+  assert(warningLogs.find("hidden-notice") == std::string::npos);
+  const auto alertOnce = warningLogs.find("alert-once");
+  assert(alertOnce != std::string::npos);
+  assert(warningLogs.find("alert-once", alertOnce + 1) == std::string::npos);
+
+  output.str("");
   Logger::setMaxLogLevel(Logger::LogLevel::NOTICE);
   LogWarning << "warning-marker" << std::endl;
   LogNotice("notice-marker %d", 42);

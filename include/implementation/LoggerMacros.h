@@ -45,7 +45,7 @@
 
 #define LogFatalImpl( isPrint_, isOnce_)     (LogDispatcher(Logger::LogLevel::FATAL,   isPrint_, isOnce_))
 #define LogErrorImpl( isPrint_, isOnce_ )     (LogDispatcher(Logger::LogLevel::ERROR,   isPrint_, isOnce_))
-#define LogAlertImpl( isPrint_, isOnce_ )     (LogDispatcher(Logger::LogLevel::ALERT,   isPrint_, isOnce_))
+#define LogAlertImpl( isPrint_, isOnce_ )     LogWarningImpl(isPrint_, isOnce_)
 #define LogWarningImpl( isPrint_, isOnce_ )     (LogDispatcher(Logger::LogLevel::WARNING, isPrint_, isOnce_))
 #define LogNoticeImpl( isPrint_, isOnce_ )      (LogDispatcher(Logger::LogLevel::NOTICE,  isPrint_, isOnce_))
 #define LogInfoImpl( isPrint_, isOnce_)     (LogDispatcher(Logger::LogLevel::INFO,    isPrint_, isOnce_))

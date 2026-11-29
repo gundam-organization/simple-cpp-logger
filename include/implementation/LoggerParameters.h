@@ -6,7 +6,7 @@
 #define SIMPLE_CPP_LOGGER_LOGGERPARAMETERS_H
 
 #ifndef LOGGER_MAX_LOG_LEVEL_PRINTED
-#define LOGGER_MAX_LOG_LEVEL_PRINTED   7 // 7 = TRACE (max verbosity level)
+#define LOGGER_MAX_LOG_LEVEL_PRINTED   6 // 6 = TRACE (max verbosity level)
 #endif
 
 #ifndef LOGGER_PREFIX_LEVEL

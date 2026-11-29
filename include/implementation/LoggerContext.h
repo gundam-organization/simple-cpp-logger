@@ -47,13 +47,13 @@ namespace LoggerDetail {
     enum class LogLevel {
       FATAL   = 0,
       ERROR   = 1,
-      ALERT   = 2,
-      WARNING = 3,
-      NOTICE  = 4,
-      INFO    = 5,
-      DEBUG   = 6,
-      TRACE   = 7,
-      INVALID = 8
+      WARNING = 2,
+      ALERT   = WARNING,
+      NOTICE  = 3,
+      INFO    = 4,
+      DEBUG   = 5,
+      TRACE   = 6,
+      INVALID = 7
     };
     enum class PrefixLevel {
       NONE        = 0,
@@ -119,7 +119,7 @@ namespace LoggerDetail {
     std::string _prefixFormat_{};
     std::string _indentStr_{};
     std::stringstream _userHeaderSs_{};
-    LogLevel _maxLogLevel_{static_cast<LoggerContext::LogLevel>(_settings_.maxLogLevel)};
+    LogLevel _maxLogLevel_{static_cast<LogLevel>(_settings_.maxLogLevel)};
     PrefixLevel _prefixLevel_{static_cast<LoggerContext::PrefixLevel>(_settings_.prefixLevel)};
 
     // internal
