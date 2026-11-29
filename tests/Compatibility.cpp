@@ -12,6 +12,26 @@ int main(){
   LogInfoIf(false) << "";
   auto* supervisor = Logger::getStreamBufferSupervisorPtr();
   supervisor->setStreamBuffer(output.rdbuf());
+  Logger::setMaxLogLevel(Logger::LogLevel::NOTICE);
+  LogWarning << "warning-marker" << std::endl;
+  LogNotice("notice-marker %d", 42);
+  LogNoticeIf(false) << "conditional-marker" << std::endl;
+  LogInfo << "hidden-info" << std::endl;
+  for( int i = 0 ; i < 2 ; ++i ){
+    LogNoticeOnce << "notice-once-marker" << std::endl;
+  }
+  const auto noticeLogs = output.str();
+  assert(noticeLogs.find(LOGGER_STR_COLOR_MAGENTA " WARN" LOGGER_STR_COLOR_RESET) != std::string::npos);
+  assert(noticeLogs.find(LOGGER_STR_COLOR_YELLOW " NOTE" LOGGER_STR_COLOR_RESET) != std::string::npos);
+  assert(noticeLogs.find("notice-marker 42") != std::string::npos);
+  assert(noticeLogs.find("conditional-marker") == std::string::npos);
+  assert(noticeLogs.find("hidden-info") == std::string::npos);
+  const auto noticeOnce = noticeLogs.find("notice-once-marker");
+  assert(noticeOnce != std::string::npos);
+  assert(noticeLogs.find("notice-once-marker", noticeOnce + 1) == std::string::npos);
+
+  output.str("");
+  Logger::setMaxLogLevel(Logger::LogLevel::TRACE);
   Logger::setEnableColors(false);
   Logger::setPrefixFormat("");
   for( int i = 0 ; i < 3 ; ++i ){

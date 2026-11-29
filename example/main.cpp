@@ -23,9 +23,10 @@ int main(){
   LogError    << "This is a ERROR (1) message." << std::endl;
   LogAlert    << "This is a ALERT (2) message." << std::endl;
   LogWarning  << "This is a WARNING (3) message." << std::endl;
-  LogInfo     << "This is a INFO (4) message." << std::endl;
-  LogDebug    << "This is a DEBUG (5) message." << std::endl;
-  LogTrace    << "This is a TRACE (6) message." << std::endl;
+  LogNotice   << "This is a NOTICE (4) message." << std::endl;
+  LogInfo     << "This is a INFO (5) message." << std::endl;
+  LogDebug    << "This is a DEBUG (6) message." << std::endl;
+  LogTrace    << "This is a TRACE (7) message." << std::endl;
 
   LogInfo.quietLineJump();
 
@@ -88,8 +89,8 @@ int main(){
   LogInfo << "-----------------------------------------" << std::endl;
   Logger::setMaxLogLevel(LogInfo);
   LogInfo << "Here for example, we have set the max log level to INFO:" << std::endl;
-  LogInfo << "It means than all printouts from FATAL (0) to INFO (4) will be printed," << std::endl;
-  LogInfo << "but not the DEBUG (5) and TRACE (6)." << std::endl;
+  LogInfo << "It means than all printouts from FATAL (0) to INFO (5) will be printed," << std::endl;
+  LogInfo << "but not the DEBUG (6) and TRACE (7)." << std::endl;
   LogWarning << "-> You can see me :) (but not the next message which is a DEBUG)" << std::endl;
   LogDebug << "-> You cannot see me :(" << std::endl;
   LogAlert << "* Note that Logger::setMaxLogLevel will only set the max log level for this source file." << std::endl;
@@ -98,7 +99,7 @@ int main(){
   LogAlert << "* To apply this parameter globally, set the variable in your cmake file." << std::endl;
   LogTrace.setMaxLogLevel();
   LogInfo << "For a global application, set it with cmake:" << std::endl;
-  LogInfo << "\"-D LOGGER_MAX_LOG_LEVEL_PRINTED=6\" -> TRACE by default" << std::endl;
+  LogInfo << "\"-D LOGGER_MAX_LOG_LEVEL_PRINTED=7\" -> TRACE by default" << std::endl;
 
   LogInfo.quietLineJump();
 

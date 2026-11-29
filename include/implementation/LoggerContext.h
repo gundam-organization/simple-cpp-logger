@@ -49,10 +49,11 @@ namespace LoggerDetail {
       ERROR   = 1,
       ALERT   = 2,
       WARNING = 3,
-      INFO    = 4,
-      DEBUG   = 5,
-      TRACE   = 6,
-      INVALID = 7
+      NOTICE  = 4,
+      INFO    = 5,
+      DEBUG   = 6,
+      TRACE   = 7,
+      INVALID = 8
     };
     enum class PrefixLevel {
       NONE        = 0,

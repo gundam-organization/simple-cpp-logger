@@ -269,7 +269,8 @@ namespace LoggerDetail {
       case LoggerContext::LogLevel::FATAL:   return LOGGER_STR_COLOR_RED_BG;
       case LoggerContext::LogLevel::ERROR:   return LOGGER_STR_COLOR_RED;
       case LoggerContext::LogLevel::ALERT:   return LOGGER_STR_COLOR_MAGENTA;
-      case LoggerContext::LogLevel::WARNING: return LOGGER_STR_COLOR_YELLOW;
+      case LoggerContext::LogLevel::WARNING: return LOGGER_STR_COLOR_MAGENTA;
+      case LoggerContext::LogLevel::NOTICE:  return LOGGER_STR_COLOR_YELLOW;
       case LoggerContext::LogLevel::INFO:    return LOGGER_STR_COLOR_GREEN;
       case LoggerContext::LogLevel::DEBUG:   return LOGGER_STR_COLOR_LIGHT_BLUE;
       case LoggerContext::LogLevel::TRACE:   return LOGGER_STR_COLOR_CYAN;
@@ -282,6 +283,7 @@ namespace LoggerDetail {
       case LoggerContext::LogLevel::ERROR:   return "ERROR";
       case LoggerContext::LogLevel::ALERT:   return "ALERT";
       case LoggerContext::LogLevel::WARNING: return "WARN";
+      case LoggerContext::LogLevel::NOTICE:  return "NOTE";
       case LoggerContext::LogLevel::INFO:    return "INFO";
       case LoggerContext::LogLevel::DEBUG:   return "DEBUG";
       case LoggerContext::LogLevel::TRACE:   return "TRACE";

@@ -8,7 +8,7 @@
 #define LOGGER_PREFIX_LEVEL 3
 #define LOGGER_PREFIX_FORMAT "{TIME} {USER_HEADER} {FILELINE}"
 #define LOGGER_TIME_FORMAT "PEER_TIME"
-#define LOGGER_MAX_LOG_LEVEL_PRINTED 4
+#define LOGGER_MAX_LOG_LEVEL_PRINTED 5
 #include "Logger.h"
 
 #include "TranslationUnitPeer.h"
